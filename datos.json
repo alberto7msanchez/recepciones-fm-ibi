@@ -1,0 +1,206 @@
+{
+  "titulo": "RECEPCIONES FM EN IBI, ALICANTE",
+  "ultimaActualizacion": "23/12/2026",
+  "emisoras": [
+    {
+      "frecuencia": 88,
+      "emisora": "Europa FM",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 88.3,
+      "emisora": "Don Bosco Radio",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 90.7,
+      "emisora": "RNE Radio 1",
+      "localidad": "Villena",
+      "distancia": 40,
+      "audio": "Estéreo",
+      "rds": "RNE_1___",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 91.3,
+      "emisora": "À Punt Radio",
+      "localidad": "Biar",
+      "distancia": 25,
+      "audio": "Estéreo",
+      "rds": "a_Punt__",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 91.6,
+      "emisora": "La Fresca FM",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "laFRESCA",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 92.9,
+      "emisora": "Onda Cero",
+      "localidad": "Murcia",
+      "distancia": 117,
+      "audio": "Estéreo",
+      "rds": "ONDACERO",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 94.1,
+      "emisora": "La Jungla Radio",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "LAJUNGLA",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 94.4,
+      "emisora": "Onda Cero",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 99.7,
+      "emisora": "RNE Radio 3",
+      "localidad": "Confrides",
+      "distancia": 37,
+      "audio": "Estéreo",
+      "rds": "Radio_3_",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 100.3,
+      "emisora": "Cadena SER",
+      "localidad": "Murcia",
+      "distancia": 117,
+      "audio": "Estéreo",
+      "rds": "___SER__",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 100.8,
+      "emisora": "Cadena SER",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "__SER___",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 101.1,
+      "emisora": "RNE Radio 3",
+      "localidad": "Villena",
+      "distancia": 40,
+      "audio": "Estéreo",
+      "rds": "Radio_3_",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 102.3,
+      "emisora": "LOS40",
+      "localidad": "Cartagena",
+      "distancia": 163,
+      "audio": "Estéreo",
+      "rds": "_LOS40__",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 103,
+      "emisora": "À Punt Radio",
+      "localidad": "Confrides",
+      "distancia": 37,
+      "audio": "Estéreo",
+      "rds": "a_Punt__",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 104,
+      "emisora": "Radio María",
+      "localidad": "Villena",
+      "distancia": 40,
+      "audio": "Estéreo",
+      "rds": "R_Maria_",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 104.4,
+      "emisora": "Radio 7",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "_RADIO_7",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 104.8,
+      "emisora": "RNE Radio 1",
+      "localidad": "Confrides",
+      "distancia": 37,
+      "audio": "Estéreo",
+      "rds": "RNE_1___",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 105,
+      "emisora": "Activa FM",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "ActivaFM",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 106,
+      "emisora": "Onda 15",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "ONDA_15_",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 107.7,
+      "emisora": "Radio Ibi",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "RadioIbi",
+      "recepcion": 4,
+      "comentarios": ""
+    }
+  ]
+}
