@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECEPCIONES FM EN IBI, ALICANTE</title>
+    <style>
+        /* =========================================================
+           Variables de diseño (estética de sintonizador FM oscuro)
+           ========================================================= */
+        :root {
+            --bg-body: #090e1a;
+            --bg-surface: #111827;
+            --bg-surface-2: #0d1424;
+            --bg-hover: rgba(56, 189, 248, 0.06);
+            --border: #1e293b;
+            --border-strong: #334155;
+            --text-main: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-sky: #38bdf8;
+            --accent-sky-bg: rgba(56, 189, 248, 0.12);
+            --accent-amber: #fbbf24;
+            --accent-amber-bg: rgba(251, 191, 36, 0.10);
+            --sig-1: #ef4444; /* Débil */
+            --sig-2: #f97316; /* Regular */
+            --sig-3: #eab308; /* Buena */
+            --sig-4: #22c55e; /* Excelente */
+            --sig-off: #273449;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        /* Reset y base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: var(--bg-body);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 0% 0%, rgba(56, 189, 248, 0.09), transparent 60%),
+                radial-gradient(ellipse 60% 45% at 100% 0%, rgba(34, 197, 94, 0.06), transparent 60%);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 28px 24px 48px;
+            }
+        }
+
+        /* =========================================================
+           Cabecera tipo display de receptor FM
+           ========================================================= */
+        .header-card {
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, rgba(13, 20, 36, 0.96) 100%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 22px 20px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            margin-bottom: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .header-card {
+                padding: 28px 30px;
+            }
+        }
+
+        .header-top {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .header-top {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .brand {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(34, 197, 94, 0.14));
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--accent-sky);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .update-line {
+            margin-top: 8px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.03em;
+        }
+
+        .update-badge {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--accent-sky);
+            background: var(--accent-sky-bg);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            padding: 2px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+        }
+
+        /* Contador discreto en cabecera */
+        .count-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            .count-pill {
+                align-self: center;
+            }
+        }
+
+        .count-pill strong {
+            font-family: var(--font-mono);
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .dot-live {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sig-4);
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+            flex-shrink: 0;
+        }
+
+        /* Leyenda compacta de barras de cobertura */
+        .legend-bar {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 18px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .c-1 { color: var(--sig-1); }
+        .c-2 { color: var(--sig-2); }
+        .c-3 { color: var(--sig-3); }
+        .c-4 { color: var(--sig-4); }
+
+        /* =========================================================
+           Barra de búsqueda y filtros públicos
+           ========================================================= */
+        .controls-card {
+            background: rgba(17, 24, 39, 0.92);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 820px) {
+            .controls-card {
+                flex-direction: row;
+                align-items: center;
+                padding: 14px 16px;
+            }
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-body);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 11px 38px 11px 40px;
+            font-size: 0.92rem;
+            font-family: var(--font-sans);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-sky);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .clear-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .filters-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 820px) {
+            .filters-group {
+                display: flex;
+                flex-shrink: 0;
+            }
+        }
+
+        .filter-select {
+            background: var(--bg-body);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            font-family: var(--font-sans);
+            outline: none;
+            cursor: pointer;
+            min-width: 150px;
+            transition: border-color 0.2s;
+        }
+
+        .filter-select:focus {
+            border-color: var(--accent-sky);
+        }
+
+        /* =========================================================
+           Contenedor del listado (Tabla en escritorio / Tarjetas en móvil)
+           ========================================================= */
+        .list-card {
+            background: rgba(17, 24, 39, 0.94);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .table-wrap {
+            display: none;
+            overflow-x: auto;
+        }
+
+        @media (min-width: 860px) {
+            .table-wrap {
+                display: block;
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead th {
+            background: rgba(9, 14, 26, 0.92);
+            border-bottom: 1px solid var(--border);
+            padding: 13px 16px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.75);
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-hover);
+        }
+
+        .col-right {
+            text-align: right;
+        }
+
+        .col-center {
+            text-align: center;
+        }
+
+        /* Celdas especializadas */
+        .freq-val {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--accent-sky);
+            white-space: nowrap;
+        }
+
+        .freq-unit {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-left: 2px;
+        }
+
+        .station-name {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .station-loc {
+            color: #cbd5e1;
+        }
+
+        .dist-val {
+            font-family: var(--font-mono);
+            color: #cbd5e1;
+            white-space: nowrap;
+        }
+
+        .dist-unit {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .badge-audio {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge-stereo {
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .badge-mono {
+            background: rgba(100, 116, 139, 0.22);
+            color: #cbd5e1;
+            border: 1px solid rgba(100, 116, 139, 0.38);
+        }
+
+        .badge-rds {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--accent-amber-bg);
+            color: var(--accent-amber);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            white-space: pre;
+        }
+
+        .signal-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .signal-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .comments-cell {
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            max-width: 260px;
+            word-wrap: break-word;
+        }
+
+        .muted-dash {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Vista de tarjetas en móvil */
+        .cards-wrap {
+            display: block;
+        }
+
+        @media (min-width: 860px) {
+            .cards-wrap {
+                display: none;
+            }
+        }
+
+        .station-card {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .station-card:last-child {
+            border-bottom: none;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-freq-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            margin: 2px 0 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .card-meta {
+            margin: 2px 0 0;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .card-signal {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .card-comments {
+            margin: 10px 0 0;
+            padding: 8px 11px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: rgba(9, 14, 26, 0.72);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+        }
+
+        /* =========================================================
+           Estados de carga, vacío y aviso de error (file:// / JSON)
+           ========================================================= */
+        .state-box {
+            padding: 44px 24px;
+            text-align: center;
+            display: none;
+        }
+
+        .state-box.visible {
+            display: block;
+        }
+
+        .state-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+        }
+
+        .state-icon.warn {
+            background: rgba(251, 191, 36, 0.12);
+            border-color: rgba(251, 191, 36, 0.35);
+            color: var(--accent-amber);
+        }
+
+        .state-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .state-desc {
+            margin: 8px auto 0;
+            max-width: 540px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .state-code {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            background: var(--bg-body);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            padding: 1px 6px;
+            color: var(--accent-sky);
+        }
+
+        /* Pie de página */
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cabecera principal -->
+        <header class="header-card">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+                            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+                            <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>RECEPCIONES FM EN IBI, ALICANTE</h1>
+                        <div class="update-line">
+                            <span>ÚLTIMA ACTUALIZACIÓN:</span>
+                            <span id="lastUpdateBadge" class="update-badge">--/--/----</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Listado público (solo lectura) -->
+        <main class="list-card">
+            <!-- Tabla para escritorio -->
+            <div class="table-wrap" id="tableWrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Frecuencia</th>
+                            <th>Emisora</th>
+                            <th>Localidad</th>
+                            <th class="col-right">Distancia</th>
+                            <th class="col-center">Audio</th>
+                            <th class="col-center">RDS</th>
+                            <th>Recepción</th>
+                            <th>Comentarios</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Tarjetas para móvil -->
+            <div class="cards-wrap" id="cardsWrap"></div>
+
+            <!-- Estado de carga -->
+            <div id="loadingState" class="state-box visible">
+                <div class="state-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                    </svg>
+                </div>
+                <h2 class="state-title">Cargando recepciones...</h2>
+                <p class="state-desc">Obteniendo el listado público desde <span class="state-code">./datos.json</span>.</p>
+            </div>
+
+            <!-- Estado sin resultados / vacío -->
+            <div id="emptyState" class="state-box">
+                <div class="state-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </div>
+                <h2 class="state-title" id="emptyTitle">No hay emisoras para mostrar</h2>
+                <p class="state-desc" id="emptyDesc">No se encontraron coincidencias con los filtros actuales.</p>
+            </div>
+
+            <!-- Estado de error al cargar datos.json -->
+            <div id="errorState" class="state-box">
+                <div class="state-icon warn" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </div>
+                <h2 class="state-title">No se pudo cargar <span class="state-code">datos.json</span></h2>
+                <p class="state-desc">
+                    Esta versión pública necesita servirse junto al archivo <span class="state-code">datos.json</span>
+                    en <strong>GitHub Pages</strong> o mediante un servidor web local (por ejemplo
+                    <span class="state-code">python -m http.server</span> o la extensión <em>Live Server</em>).
+                    Abrir el archivo directamente con <span class="state-code">file://</span> bloquea la lectura automática por seguridad del navegador.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Metadatos de los 4 niveles de recepción
+            const RECEPTION_META = {
+                1: { label: 'Débil', color: '#ef4444', cls: 'c-1' },
+                2: { label: 'Regular', color: '#f97316', cls: 'c-2' },
+                3: { label: 'Buena', color: '#eab308', cls: 'c-3' },
+                4: { label: 'Excelente', color: '#22c55e', cls: 'c-4' }
+            };
+
+            let allStations = [];
+
+            // Referencias DOM
+            const lastUpdateBadge = document.getElementById('lastUpdateBadge');
+            const tableWrap = document.getElementById('tableWrap');
+            const tableBody = document.getElementById('tableBody');
+            const cardsWrap = document.getElementById('cardsWrap');
+            const loadingState = document.getElementById('loadingState');
+            const emptyState = document.getElementById('emptyState');
+            const emptyTitle = document.getElementById('emptyTitle');
+            const emptyDesc = document.getElementById('emptyDesc');
+            const errorState = document.getElementById('errorState');
+
+            // Escapar texto para prevenir inyección HTML
+            function escapeHtml(value) {
+                return String(value ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            // Icono SVG de 4 barras de cobertura
+            function createSignalBarsSVG(level, small) {
+                const lvl = Math.min(4, Math.max(1, Number(level) || 1));
+                const color = RECEPTION_META[lvl].color;
+                const off = '#273449';
+                const w = small ? 18 : 22;
+                const h = small ? 14 : 16;
+
+                return (
+                    '<svg width="' + w + '" height="' + h + '" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                        '<rect x="1"  y="11" width="3.8" height="5"  rx="1" fill="' + (lvl >= 1 ? color : off) + '"/>' +
+                        '<rect x="6.4" y="7.5" width="3.8" height="8.5" rx="1" fill="' + (lvl >= 2 ? color : off) + '"/>' +
+                        '<rect x="11.8" y="4" width="3.8" height="12" rx="1" fill="' + (lvl >= 3 ? color : off) + '"/>' +
+                        '<rect x="17.2" y="0" width="3.8" height="16" rx="1" fill="' + (lvl >= 4 ? color : off) + '"/>' +
+                    '</svg>'
+                );
+            }
+
+            // Normalizar texto para comparaciones internas
+            function normalizeSearch(str) {
+                return String(str ?? '')
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '');
+            }
+
+            // Normalizar modo de audio a 'ESTÉREO' o 'MONO'
+            function normalizeAudio(raw) {
+                const text = normalizeSearch(raw).trim();
+                if (text === 'mono' || text === 'm') return 'MONO';
+                return 'ESTÉREO';
+            }
+
+            // Formatear frecuencia a 1 decimal (p.ej. 87.5)
+            function formatFrequency(raw) {
+                const num = parseFloat(String(raw ?? '').replace(',', '.'));
+                if (isNaN(num)) return String(raw ?? '—');
+                return num.toFixed(1);
+            }
+
+            // Mapear de forma tolerante cada emisora desde JSON
+            function normalizeStation(item) {
+                if (!item || typeof item !== 'object') return null;
+
+                const rawFreq = item.frecuencia ?? item.freq ?? item.frequency ?? item.mhz;
+                const freqNum = parseFloat(String(rawFreq ?? '').replace(',', '.'));
+                if (isNaN(freqNum)) return null;
+
+                const rawDist = item.distancia ?? item.distance ?? item.km ?? 0;
+                const distNum = parseFloat(String(rawDist).replace(',', '.'));
+
+                const rawRec = Number(item.recepcion ?? item.reception ?? item.signal ?? item.cobertura ?? 1);
+                const recLevel = Math.min(4, Math.max(1, isNaN(rawRec) ? 1 : Math.round(rawRec)));
+
+                // RDS respetando estrictamente mayúsculas y minúsculas, máximo 8 caracteres
+                const rdsRaw = item.rds ?? item.RDS ?? '';
+                const rds = String(rdsRaw).slice(0, 8);
+
+                return {
+                    frecuencia: freqNum,
+                    frecuenciaFmt: formatFrequency(freqNum),
+                    emisora: String(item.emisora ?? item.name ?? item.station ?? 'Sin nombre').trim(),
+                    localidad: String(item.localidad ?? item.location ?? item.city ?? item.emisor ?? '—').trim(),
+                    distancia: isNaN(distNum) ? 0 : distNum,
+                    audio: normalizeAudio(item.audio ?? item.mode),
+                    rds: rds,
+                    recepcion: recLevel,
+                    comentarios: String(item.comentarios ?? item.comments ?? item.notes ?? '').trim()
+                };
+            }
+
+            // Mostrar/ocultar estados visuales
+            function setViewState(mode) {
+                loadingState.classList.toggle('visible', mode === 'loading');
+                emptyState.classList.toggle('visible', mode === 'empty');
+                errorState.classList.toggle('visible', mode === 'error');
+                const showList = mode === 'list';
+                tableWrap.style.display = showList ? '' : 'none';
+                cardsWrap.style.display = showList ? '' : 'none';
+            }
+
+            // Renderizar tabla (escritorio) y tarjetas (móvil)
+            function render() {
+                if (allStations.length === 0) {
+                    tableBody.innerHTML = '';
+                    cardsWrap.innerHTML = '';
+                    emptyTitle.textContent = 'No hay emisoras registradas';
+                    emptyDesc.textContent = 'El archivo datos.json no contiene recepciones FM actualmente.';
+                    setViewState('empty');
+                    return;
+                }
+
+                // Filas de escritorio
+                tableBody.innerHTML = allStations.map(function (s) {
+                    const meta = RECEPTION_META[s.recepcion];
+                    const audioClass = s.audio === 'ESTÉREO' ? 'badge-stereo' : 'badge-mono';
+                    const rdsHtml = s.rds
+                        ? '<span class="badge-rds">' + escapeHtml(s.rds) + '</span>'
+                        : '<span class="muted-dash">—</span>';
+                    const commentsHtml = s.comentarios
+                        ? escapeHtml(s.comentarios)
+                        : '<span class="muted-dash">—</span>';
+
+                    return (
+                        '<tr>' +
+                            '<td><span class="freq-val">' + escapeHtml(s.frecuenciaFmt) + '</span><span class="freq-unit">MHz</span></td>' +
+                            '<td class="station-name">' + escapeHtml(s.emisora) + '</td>' +
+                            '<td class="station-loc">' + escapeHtml(s.localidad) + '</td>' +
+                            '<td class="col-right dist-val">' + escapeHtml(s.distancia) + ' <span class="dist-unit">km</span></td>' +
+                            '<td class="col-center"><span class="badge-audio ' + audioClass + '">' + escapeHtml(s.audio) + '</span></td>' +
+                            '<td class="col-center">' + rdsHtml + '</td>' +
+                            '<td>' +
+                                '<div class="signal-cell" title="' + s.recepcion + '/4 · ' + meta.label + '">' +
+                                    createSignalBarsSVG(s.recepcion, false) +
+                                    '<span class="signal-label ' + meta.cls + '">' + meta.label + '</span>' +
+                                '</div>' +
+                            '</td>' +
+                            '<td class="comments-cell">' + commentsHtml + '</td>' +
+                        '</tr>'
+                    );
+                }).join('');
+
+                // Tarjetas para móvil
+                cardsWrap.innerHTML = allStations.map(function (s) {
+                    const meta = RECEPTION_META[s.recepcion];
+                    const audioClass = s.audio === 'ESTÉREO' ? 'badge-stereo' : 'badge-mono';
+                    const rdsHtml = s.rds
+                        ? '<span class="badge-rds">' + escapeHtml(s.rds) + '</span>'
+                        : '';
+                    const commentsHtml = s.comentarios
+                        ? '<p class="card-comments">' + escapeHtml(s.comentarios) + '</p>'
+                        : '';
+
+                    return (
+                        '<article class="station-card">' +
+                            '<div class="card-top">' +
+                                '<div>' +
+                                    '<div class="card-freq-row">' +
+                                        '<span><span class="freq-val">' + escapeHtml(s.frecuenciaFmt) + '</span><span class="freq-unit">MHz</span></span>' +
+                                        '<span class="badge-audio ' + audioClass + '">' + escapeHtml(s.audio) + '</span>' +
+                                        rdsHtml +
+                                    '</div>' +
+                                    '<h3 class="card-title">' + escapeHtml(s.emisora) + '</h3>' +
+                                    '<p class="card-meta">' + escapeHtml(s.localidad) + ' · <span class="dist-val">' + escapeHtml(s.distancia) + ' km</span></p>' +
+                                '</div>' +
+                                '<div class="card-signal" title="' + s.recepcion + '/4 · ' + meta.label + '">' +
+                                    createSignalBarsSVG(s.recepcion, false) +
+                                    '<span class="signal-label ' + meta.cls + '">' + meta.label + '</span>' +
+                                '</div>' +
+                            '</div>' +
+                            commentsHtml +
+                        '</article>'
+                    );
+                }).join('');
+
+                setViewState('list');
+            }
+
+            // Cargar datos públicos desde ./datos.json
+            async function loadPublicData() {
+                setViewState('loading');
+                try {
+                    const response = await fetch('./datos.json', { cache: 'no-store' });
+                    if (!response.ok) {
+                        throw new Error('HTTP ' + response.status);
+                    }
+                    const data = await response.json();
+
+                    let rawList = [];
+                    if (Array.isArray(data)) {
+                        rawList = data;
+                        lastUpdateBadge.textContent = '--/--/----';
+                    } else if (data && typeof data === 'object') {
+                        rawList = Array.isArray(data.emisoras) ? data.emisoras : [];
+                        const dateStr = String(data.ultimaActualizacion ?? data.lastUpdate ?? '').trim();
+                        lastUpdateBadge.textContent = dateStr || '--/--/----';
+                    }
+
+                    allStations = rawList.map(normalizeStation).filter(Boolean);
+                    render();
+                } catch (err) {
+                    lastUpdateBadge.textContent = '--/--/----';
+                    setViewState('error');
+                }
+            }
+
+            // Inicialización
+            loadPublicData();
+        })();
+    </script>
+</body>
+</html>
