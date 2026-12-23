@@ -1,0 +1,106 @@
+{
+  "titulo": "RECEPCIONES FM EN IBI, ALICANTE",
+  "ultimaActualizacion": "23/12/2026",
+  "emisoras": [
+    {
+      "frecuencia": 88,
+      "emisora": "Europa FM",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 88.3,
+      "emisora": "Don Bosco Radio",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 91.3,
+      "emisora": "À Punt Radio",
+      "localidad": "Biar",
+      "distancia": 25,
+      "audio": "Estéreo",
+      "rds": "a_Punt__",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 91.6,
+      "emisora": "La Fresca FM",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "laFRESCA",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 94.1,
+      "emisora": "La Jungla Radio",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "LAJUNGLA",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 94.4,
+      "emisora": "Onda Cero",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 100.8,
+      "emisora": "Cadena SER",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "__SER___",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 104.4,
+      "emisora": "Radio 7",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "_RADIO_7",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 106,
+      "emisora": "Onda 15",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "",
+      "recepcion": 4,
+      "comentarios": ""
+    },
+    {
+      "frecuencia": 107.7,
+      "emisora": "Radio Ibi",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "RadioIbi",
+      "recepcion": 4,
+      "comentarios": ""
+    }
+  ]
+}
