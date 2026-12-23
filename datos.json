@@ -1,0 +1,16 @@
+{
+  "titulo": "RECEPCIONES FM EN IBI, ALICANTE",
+  "ultimaActualizacion": "23/12/2026",
+  "emisoras": [
+    {
+      "frecuencia": 107.7,
+      "emisora": "Radio Ibi",
+      "localidad": "Ibi",
+      "distancia": 0,
+      "audio": "Estéreo",
+      "rds": "RadioIbi",
+      "recepcion": 4,
+      "comentarios": ""
+    }
+  ]
+}
